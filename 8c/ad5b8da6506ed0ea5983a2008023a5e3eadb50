@@ -1,0 +1,74 @@
+src/pages/settings/ColumnNamesSettings.tsx
+  s_facb593e4196b1::t_ce2bfe32feeb8b 1-175
+  s_facb593e4196b1::t_10cd50b052a7f7 176
+src/board/DateTimeField.tsx
+  s_facb593e4196b1::t_b2a367319a9562 1-2,5,14-31,33-35,37-41,43-45,49-51,57-58,63,65,71-86,88-122,124-142,145-146,148-159
+  s_facb593e4196b1::t_d704e6e221d0ed 3-4,6-13,32,36,42,46-48,52-56,59-61,66-70,87,123,143-144,147,160-161
+  s_facb593e4196b1::t_3ddb855daba46c 62
+  s_facb593e4196b1::t_7d74ca393e5a4d 64
+src/board/dateTimeParts.ts
+  s_facb593e4196b1::t_f52fbc39209e8c 1-115
+  s_facb593e4196b1::t_0d7fdb82671b89 116-123
+src/pages/settings/columnNames.ts
+  s_facb593e4196b1::t_74feec0e9265bb 1-45
+src/pages/settings/ColumnNamesSettings.test.tsx
+  s_facb593e4196b1::t_6beb4681327250 1-217
+src/board/boardColumns.ts
+  s_facb593e4196b1::t_5c0ebefdb4b328 1-3,9-26,30
+src/api/applications.ts
+  s_facb593e4196b1::t_f5719992a43c95 3-4,8,71-77
+src/auth/SessionHandling.test.tsx
+  s_facb593e4196b1::t_c1010ebcf58d84 9,46,156,181
+src/board/AddJobDialog.test.tsx
+  s_facb593e4196b1::t_14d09b65ca97f0 6,9,34,39,98-108
+src/board/AddJobDialog.tsx
+  s_facb593e4196b1::t_f4bcf9f0c1ddad 10,27-29,157
+src/board/JobSourceAndMatch.test.tsx
+  s_facb593e4196b1::t_38c9ea7519f947 124
+src/board/StageDialog.test.tsx
+  s_facb593e4196b1::t_a148db8e0c40a6 1,3,5,8,24-25,29,32,34-36,53-54,63,65,68,71,80,91-92,101,112,120,137,148,156,158,162-163,167,171-365
+src/board/StageDialog.tsx
+  s_facb593e4196b1::t_72f3414e4b75a1 4-5,8-14,35-37,53-54,58-67,70-74,91-92,119
+src/board/TicketDrawer.test.tsx
+  s_facb593e4196b1::t_f626ab1caf01dd 12-13,22,57,115,142-158,181,277-278,285,308-309,325,477,479
+src/board/TicketDrawer.tsx
+  s_facb593e4196b1::t_34896a65d4e821 46,202,374,535
+src/board/dateTimeParts.test.ts
+  s_facb593e4196b1::t_66a083a228ea99 1-122
+src/pages/BoardCompanyClick.test.tsx
+  s_facb593e4196b1::t_293202354fb7a4 13,63,81
+src/pages/BoardPage.tsx
+  s_facb593e4196b1::t_36d2e129f7a780 33,78-79,160,194,222-223,234
+src/pages/BoardWorkModelFilter.test.tsx
+  s_facb593e4196b1::t_4c34c8074e1e28 5,10,44
+src/pages/SettingsPage.tsx
+  s_facb593e4196b1::t_bb7a750ec14ad1 18,26,52,174,189-198
+src/pages/settings/AiConnectorSettings.tsx
+  s_facb593e4196b1::t_bf7ff563876ca7 21,68-71,164
+src/pages/settings/BoardSettings.tsx
+  s_facb593e4196b1::t_6a4f5d09c23193 2,5-6,13,24-25
+src/test/applicationStatuses.ts
+  s_facb593e4196b1::t_de3928d64b74e3 1-18
+src/test/dateTimeField.ts
+  s_facb593e4196b1::t_e4fd7b47cd9cd8 1-33
+src/test/fakeBackend.tsx
+  s_facb593e4196b1::t_c400192ff2e0b1 10,56
+src/upcoming/UpcomingStagesBell.test.tsx
+  s_facb593e4196b1::t_7ee5152f064440 16,45,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8cad5b8da6506ed0ea5983a2008023a5e3eadb50",
+  "prompts": {},
+  "sessions": {
+    "s_facb593e4196b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d76c65e8-26ee-42c5-9ed3-167dcf06ccb7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "oleg.davidov <oleg.davidov@coro.net>"
+    }
+  }
+}
