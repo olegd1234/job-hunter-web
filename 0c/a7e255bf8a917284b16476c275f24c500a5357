@@ -1,0 +1,57 @@
+src/api/board.ts
+  s_facb593e4196b1::t_1dc392697439cf 10-11
+src/api/jobs.ts
+  s_facb593e4196b1::t_75958bace21e80 10-12,30-31
+src/auth/SessionHandling.test.tsx
+  s_facb593e4196b1::t_f422bdbaa0c7ff 38
+src/board/AddJobDialog.test.tsx
+  s_facb593e4196b1::t_1fd996d75d97fd 109-141
+src/board/AddJobDialog.tsx
+  s_facb593e4196b1::t_4e94229556b16d 8,15-16,31,99-110
+src/board/BoardCardView.tsx
+  s_facb593e4196b1::t_90388f5096ff29 5,23,57,62
+src/board/BoardFilterBar.test.tsx
+  s_facb593e4196b1::t_a0be1b0faf058b 13,113,120-163
+src/board/BoardFilterBar.tsx
+  s_facb593e4196b1::t_78e1391021ea1b 14,24-25,107-122
+src/board/JobInfoEditForm.tsx
+  s_facb593e4196b1::t_44110efa83c66e 4,18-19,37-38,52-53,68-69,99,150-151
+src/board/JobSourceAndMatch.test.tsx
+  s_facb593e4196b1::t_ead4539e89ae81 21-22
+src/board/TicketDrawer.test.tsx
+  s_facb593e4196b1::t_e8e44b1bfb1628 62,162,178,189,197-201,207,213,229-252
+src/board/TicketDrawer.tsx
+  s_facb593e4196b1::t_40f4901a3788f5 54,369,449
+src/board/boardFilters.test.ts
+  s_facb593e4196b1::t_308c3d1b393bf7 3-12,26,243-323
+src/board/boardFilters.ts
+  s_facb593e4196b1::t_4f3f253cab0451 22-23,32-40,43-49,52,78-83,85-90,98-112,141,146
+src/board/jobFieldOptions.ts
+  s_facb593e4196b1::t_b413fb8fc89322 2,9,11-13,18-35,37-38
+src/pages/BoardCompanyClick.test.tsx
+  s_facb593e4196b1::t_fc2452907ebbef 24,95,150
+src/pages/BoardCountryFilter.test.tsx
+  s_facb593e4196b1::t_1e8ac6b86bed01 1-186
+src/pages/BoardPage.tsx
+  s_facb593e4196b1::t_4cb8ecd5e110da 31-32,170-177,183,220
+src/pages/BoardWorkModelFilter.test.tsx
+  s_facb593e4196b1::t_3b7627c28a851d 21
+src/upcoming/UpcomingStagesBell.test.tsx
+  s_facb593e4196b1::t_d3f2b07e7b608e 33,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0ca7e255bf8a917284b16476c275f24c500a5357",
+  "prompts": {},
+  "sessions": {
+    "s_facb593e4196b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d76c65e8-26ee-42c5-9ed3-167dcf06ccb7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "oleg.davidov <oleg.davidov@coro.net>"
+    }
+  }
+}
