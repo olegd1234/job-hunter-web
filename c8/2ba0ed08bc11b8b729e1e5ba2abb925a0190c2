@@ -1,0 +1,69 @@
+src/calendar/CalendarDialog.test.tsx
+  s_facb593e4196b1::t_b7219c22f10b7c 1-243
+  s_facb593e4196b1::t_7a37ff10079b5e 244-253
+src/calendar/calendarLayout.ts
+  s_facb593e4196b1::t_7bc7fa1f1d78b0 1-139
+src/calendar/CalendarDialog.tsx
+  s_facb593e4196b1::t_d6aa68c212c10b 1-415
+  s_facb593e4196b1::t_62b7effa5d2cae 416-431
+src/api/calendar.ts
+  s_facb593e4196b1::t_46ad81ba5359dd 1-49
+src/api/settings.ts
+  s_facb593e4196b1::t_2a39d6290d2f37 14-15
+src/auth/SessionHandling.test.tsx
+  s_facb593e4196b1::t_47dff12a6174f2 35
+src/board/StageDialog.tsx
+  s_facb593e4196b1::t_9336e198f0d18d 102
+src/board/TicketDrawer.test.tsx
+  s_facb593e4196b1::t_61f3355f14ed73 54
+src/board/TicketDrawer.tsx
+  s_facb593e4196b1::t_39ba40f7f33d78 58,112,117-119,136,254-255,272,288,290,331
+src/board/TicketDrawerContext.tsx
+  s_facb593e4196b1::t_40e34ac9d053b2 6-11,13,26,29-32,49
+src/calendar/calendarColors.test.ts
+  s_facb593e4196b1::t_80040057b018bb 1-22
+src/calendar/calendarColors.ts
+  s_facb593e4196b1::t_0cd27a8c5f6a2a 1-29
+src/calendar/calendarLayout.test.ts
+  s_facb593e4196b1::t_15116d11e7e58c 1-97
+src/pages/BoardCompanyClick.test.tsx
+  s_facb593e4196b1::t_97475de298fc97 72
+src/pages/BoardCountryFilter.test.tsx
+  s_facb593e4196b1::t_3a22c94600624a 55
+src/pages/BoardPage.tsx
+  s_facb593e4196b1::t_e397c39c1fec9d 3,22,42,89,121-122,216-223,277
+src/pages/BoardWorkModelFilter.test.tsx
+  s_facb593e4196b1::t_1cbfe7fcf4afdc 53
+src/pages/SettingsPage.tsx
+  s_facb593e4196b1::t_185a01aa8a8cce 18,28,76,163-170,185-186,212-221
+src/pages/settings/AccountSettings.test.tsx
+  s_facb593e4196b1::t_f155a00b9a530f 29
+src/pages/settings/CalendarSettings.tsx
+  s_facb593e4196b1::t_bc4ef65199f527 1-41
+src/pages/settings/DataSettings.tsx
+  s_facb593e4196b1::t_1051bba31f2696 18,22-24
+src/pages/settings/SearchPromptSettings.test.tsx
+  s_facb593e4196b1::t_e0cda4a39e5032 294
+src/pages/settings/settingsCategories.ts
+  s_facb593e4196b1::t_def5b0eb365c0e 1,11
+src/test/fakeBackend.tsx
+  s_facb593e4196b1::t_bca24b5972e2b8 48-58,69
+src/upcoming/UpcomingStagesBell.test.tsx
+  s_facb593e4196b1::t_e2388925f88fec 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c82ba0ed08bc11b8b729e1e5ba2abb925a0190c2",
+  "prompts": {},
+  "sessions": {
+    "s_facb593e4196b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d76c65e8-26ee-42c5-9ed3-167dcf06ccb7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "oleg.davidov <oleg.davidov@coro.net>"
+    }
+  }
+}
