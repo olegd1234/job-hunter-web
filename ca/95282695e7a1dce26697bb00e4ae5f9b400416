@@ -1,0 +1,28 @@
+src/calendar/calendarLayout.ts
+  s_facb593e4196b1::t_7bc7fa1f1d78b0 91-92
+  s_facb593e4196b1::t_c9c068e6294366 86-88,93
+src/calendar/CalendarDialog.test.tsx
+  s_facb593e4196b1::t_08150d8e6b8869 59-64,185,208,212-240,246
+src/calendar/AppointmentDialog.tsx
+  s_facb593e4196b1::t_6cd8022a7bd1a7 1-60
+src/calendar/CalendarDialog.tsx
+  s_facb593e4196b1::t_47a22318af3fdf 1,10-11,22,47-49,76-79,103-104,113-136,169-170,174-178,183-190,195,201,281,314,340,347,366-367,431,439,448-449
+src/calendar/calendarLayout.test.ts
+  s_facb593e4196b1::t_91af4dbd2759b5 27-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ca95282695e7a1dce26697bb00e4ae5f9b400416",
+  "prompts": {},
+  "sessions": {
+    "s_facb593e4196b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d76c65e8-26ee-42c5-9ed3-167dcf06ccb7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "oleg.davidov <oleg.davidov@coro.net>"
+    }
+  }
+}
