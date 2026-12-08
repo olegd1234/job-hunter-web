@@ -1,0 +1,23 @@
+src/calendar/AppointmentDialog.tsx
+  s_facb593e4196b1::t_6cd8022a7bd1a7 1-60
+src/calendar/CalendarDialog.test.tsx
+  s_facb593e4196b1::t_08150d8e6b8869 59-64,185,208,212-240,246
+src/calendar/CalendarDialog.tsx
+  s_facb593e4196b1::t_47a22318af3fdf 1,10-11,22,47-49,76-79,103-104,113-136,169-170,174-178,183-190,195,201,281,314,340,347,366-367,431,439,448-449
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "90bed0289a9d02c36813fadf586f0a0753f8d830",
+  "prompts": {},
+  "sessions": {
+    "s_facb593e4196b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d76c65e8-26ee-42c5-9ed3-167dcf06ccb7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "oleg.davidov <oleg.davidov@coro.net>"
+    }
+  }
+}
