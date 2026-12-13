@@ -58,7 +58,7 @@ async function openCalendar() {
 const thisWeek = () => screen.getByRole('region', { name: 'This week' })
 
 // Right-click a meeting and pick a menu item.
-async function fromMenu(element: HTMLElement, item: 'Open appointment' | 'Open ticket') {
+async function fromMenu(element: HTMLElement, item: 'Open appointment' | 'Open position') {
   await userEvent.pointer({ keys: '[MouseRight]', target: element })
   await userEvent.click(await screen.findByRole('menuitem', { name: item }))
 }
@@ -200,7 +200,7 @@ describe('Interview calendar on the Board', () => {
     renderApp('/board')
     const dialog = await openCalendar()
 
-    await fromMenu(gridEntry('Wiz'), 'Open ticket')
+    await fromMenu(gridEntry('Wiz'), 'Open position')
     const close = await screen.findByRole('button', { name: 'Close ticket' })
     expect(await screen.findByRole('heading', { name: 'Backend Engineer' })).toBeInTheDocument()
     expect(backend.calls('GET /api/applications/12')).toHaveLength(1)
@@ -223,7 +223,7 @@ describe('Interview calendar on the Board', () => {
     await openCalendar()
 
     const card = within(thisWeek()).getAllByTestId('calendar-card').find((c) => c.textContent?.includes('Wiz'))!
-    await fromMenu(card, 'Open ticket')
+    await fromMenu(card, 'Open position')
     expect(await screen.findByRole('button', { name: 'Close ticket' })).toBeInTheDocument()
   })
 
@@ -251,7 +251,7 @@ describe('Interview calendar on the Board', () => {
     await openCalendar()
 
     await userEvent.pointer({ keys: '[MouseRight]', target: gridEntry('Wiz') })
-    expect((await screen.findAllByRole('menuitem')).map((i) => i.textContent)).toEqual(['Open appointment', 'Open ticket'])
+    expect((await screen.findAllByRole('menuitem')).map((i) => i.textContent)).toEqual(['Open appointment', 'Open position'])
     await userEvent.click(screen.getByRole('menuitem', { name: 'Open appointment' }))
     expect(await screen.findByRole('dialog', { name: 'Edit Stage' })).toBeInTheDocument()
   })
@@ -261,7 +261,7 @@ describe('Interview calendar on the Board', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     renderApp('/board')
     await openCalendar()
-    await fromMenu(gridEntry('Wiz'), 'Open ticket')
+    await fromMenu(gridEntry('Wiz'), 'Open position')
 
     await userEvent.click(await screen.findByRole('button', { name: 'Delete stage' }))
     await waitFor(() => expect(backend.calls('DELETE /api/applications/12/stages/34')).toHaveLength(1))

@@ -129,7 +129,7 @@ function CalendarContent() {
             setMenu(null)
           }}
         >
-          Open ticket
+          Open position
         </MenuItem>
       </Menu>
       <AppointmentDialog event={appointment} onClose={() => setAppointment(null)} />
