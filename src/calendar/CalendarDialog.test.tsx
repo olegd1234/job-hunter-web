@@ -111,6 +111,24 @@ describe('Interview calendar on the Board', () => {
     expect(within(thisWeek()).getByText('Meeting details (3)').closest('details')).not.toHaveAttribute('open')
   })
 
+  it('shows exactly the weeks the server sends, in its order, with the status lines under This week', async () => {
+    calendarBackend({
+      weeks: [
+        { key: 'current', title: 'This week', start: '2026-12-06' },
+        { key: 'weeks-ago-3', title: '3 weeks ago', start: '2026-11-15' },
+      ],
+      events: [],
+    })
+    renderApp('/board')
+    const dialog = await openCalendar()
+
+    const regions = within(dialog).getAllByRole('region')
+    expect(regions.map((r) => within(r).getByRole('heading', { level: 3 }).textContent)).toEqual(['This week', '3 weeks ago'])
+    const idle = within(dialog).getByText('In Interview Process with nothing scheduled: Connecteam.')
+    expect(idle.compareDocumentPosition(regions[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(scrolledTo).toEqual([thisWeek()])
+  })
+
   it('fetches the calendar again every time it is opened', async () => {
     calendarBackend()
     renderApp('/board')

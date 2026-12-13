@@ -1,7 +1,8 @@
 import { apiClient } from './client'
 
 export interface CalendarWeek {
-  key: 'next' | 'current' | 'previous'
+  // 'next', 'current', 'previous' or 'weeks-ago-N'; the server sends only the weeks to show, newest first.
+  key: string
   title: string
   // The week's Sunday, yyyy-MM-dd.
   start: string

@@ -34,7 +34,6 @@ import {
   type PlacedEvent,
 } from './calendarLayout'
 
-const WEEK_ORDER: CalendarWeek['key'][] = ['next', 'current', 'previous']
 const ROWS = END_HOUR - START_HOUR
 
 interface Props {
@@ -91,7 +90,7 @@ function CalendarContent() {
   if (query.isLoading) return <Typography color="text.secondary">Loading calendar…</Typography>
   if (!calendar) return <Alert severity="error">Failed to load the calendar.</Alert>
 
-  const weeks = WEEK_ORDER.map((key) => calendar.weeks.find((w) => w.key === key)).filter((w) => w !== undefined)
+  const weeks = calendar.weeks
 
   return (
     <>
