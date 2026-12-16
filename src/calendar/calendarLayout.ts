@@ -133,6 +133,8 @@ export interface WeekLayout {
   // Per date, that day's placed meetings.
   days: PlacedEvent[][]
   clashesOf: (event: CalendarEvent) => string[]
+  // The grid's last hour: END_HOUR, or later when a meeting that week runs past it.
+  endHour: number
 }
 
 export function layoutWeek(start: string, allEvents: CalendarEvent[]): WeekLayout {
@@ -140,5 +142,6 @@ export function layoutWeek(start: string, allEvents: CalendarEvent[]): WeekLayou
   const events = allEvents.filter((e) => dates.includes(e.date))
   const days = dates.map((d) => layoutDay(events.filter((e) => e.date === d)))
   const clashes = new Map(days.flat().map((p) => [p.event, p.clashes]))
-  return { dates, events, days, clashesOf: (event) => clashes.get(event) ?? [] }
+  const lastEnd = Math.max(END_HOUR, ...days.flat().map((p) => START_HOUR + (p.top + p.height) / HOUR_HEIGHT))
+  return { dates, events, days, clashesOf: (event) => clashes.get(event) ?? [], endHour: Math.min(24, Math.ceil(lastEnd)) }
 }

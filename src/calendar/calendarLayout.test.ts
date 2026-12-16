@@ -103,3 +103,15 @@ describe('isCancelled', () => {
     expect(isCancelled({ outcome: '' })).toBe(false)
   })
 })
+
+describe('layoutWeek: the last hour', () => {
+  it('ends at 19:00 when every meeting fits', () => {
+    expect(layoutWeek('2026-12-06', [meeting('A', '17:00', '18:00')]).endHour).toBe(19)
+  })
+
+  it('runs to the end of a late meeting, only in that week', () => {
+    const late = meeting('Late', '20:00', '20:30', '2026-12-17')
+    expect(layoutWeek('2026-12-13', [late]).endHour).toBe(21)
+    expect(layoutWeek('2026-12-06', [late]).endHour).toBe(19)
+  })
+})

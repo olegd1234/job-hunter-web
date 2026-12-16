@@ -23,7 +23,6 @@ import { AppointmentDialog } from './AppointmentDialog'
 import { meetingColor } from './calendarColors'
 import {
   DAY_NAMES,
-  END_HOUR,
   formatDay,
   HOUR_HEIGHT,
   isCancelled,
@@ -33,8 +32,6 @@ import {
   weekRangeLabel,
   type PlacedEvent,
 } from './calendarLayout'
-
-const ROWS = END_HOUR - START_HOUR
 
 interface Props {
   open: boolean
@@ -204,6 +201,7 @@ function WeekSection({
   const layout = layoutWeek(week.start, calendar.events)
   const colorOf = useMeetingColor(calendar)
   const isPast = (event: CalendarEvent) => event.date < calendar.today
+  const rows = layout.endHour - START_HOUR
 
   return (
     <Box
@@ -241,8 +239,8 @@ function WeekSection({
           </Box>
         ))}
 
-        <Box sx={{ position: 'relative', height: ROWS * HOUR_HEIGHT }}>
-          {Array.from({ length: ROWS - 1 }, (_, i) => START_HOUR + 1 + i).map((hour) => (
+        <Box sx={{ position: 'relative', height: rows * HOUR_HEIGHT }}>
+          {Array.from({ length: rows - 1 }, (_, i) => START_HOUR + 1 + i).map((hour) => (
             <Typography
               key={hour}
               variant="caption"
@@ -258,12 +256,12 @@ function WeekSection({
           <Box
             key={date}
             sx={[
-              { position: 'relative', height: ROWS * HOUR_HEIGHT, borderLeft: 1, borderColor: 'divider' },
+              { position: 'relative', height: rows * HOUR_HEIGHT, borderLeft: 1, borderColor: 'divider' },
               i >= 5 && { bgcolor: 'action.hover' },
               date === calendar.today && { bgcolor: todayBackground },
             ]}
           >
-            {Array.from({ length: ROWS - 1 }, (_, h) => (
+            {Array.from({ length: rows - 1 }, (_, h) => (
               <Box
                 key={h}
                 sx={{ position: 'absolute', left: 0, right: 0, top: (h + 1) * HOUR_HEIGHT, borderTop: 1, borderColor: 'divider' }}
