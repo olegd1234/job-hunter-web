@@ -1,0 +1,25 @@
+src/api/calendar.ts
+  s_3ad93ce67bcd4e::t_2fc51bdbf2aa3a 36-39
+src/calendar/CalendarDialog.test.tsx
+  s_3ad93ce67bcd4e::t_8f484618e3639f 29,103-116,139
+src/calendar/CalendarDialog.tsx
+  s_3ad93ce67bcd4e::t_ca158d071a97fb 137-138,140,142,144-153,156-167
+src/test/fakeBackend.tsx
+  s_3ad93ce67bcd4e::t_d0d0e9762bd75d 58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ef6564c7c44537cd48808055aa94010f9242bfdd",
+  "prompts": {},
+  "sessions": {
+    "s_3ad93ce67bcd4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d0bf0d8c-ec61-432e-86fc-f9d1c56075ae",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "oleg.davidov <oleg.davidov@coro.net>"
+    }
+  }
+}
