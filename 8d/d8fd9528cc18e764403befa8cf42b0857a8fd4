@@ -1,0 +1,19 @@
+src/calendar/calendarColors.ts
+  s_3ad93ce67bcd4e::t_82c1176367ace7 12-13,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8dd8fd9528cc18e764403befa8cf42b0857a8fd4",
+  "prompts": {},
+  "sessions": {
+    "s_3ad93ce67bcd4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d0bf0d8c-ec61-432e-86fc-f9d1c56075ae",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "oleg.davidov <oleg.davidov@coro.net>"
+    }
+  }
+}
