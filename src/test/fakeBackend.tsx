@@ -55,7 +55,7 @@ export const EMPTY_CALENDAR = {
     { key: 'current', title: 'This week', start: '2026-12-06' },
     { key: 'previous', title: 'Last week', start: '2026-11-29' },
   ],
-  events: [], idle: [], never: [], waiting: [],
+  events: [], idle: [], advanced: [], advancedCancelled: [], waiting: [],
 }
 
 export function loggedOutBackend() {

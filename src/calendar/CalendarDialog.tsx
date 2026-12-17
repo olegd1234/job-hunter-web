@@ -134,21 +134,37 @@ function CalendarContent() {
   )
 }
 
-// Right under This week: Interview Process companies with nothing ahead, and stages waiting for a date.
+// Right under This week: Interview Process companies with nothing ahead, those far along with a meeting ahead,
+// those far along whose process was cancelled (collapsed, only a marker), and stages waiting for a date.
 function StatusNote({ calendar }: { calendar: Calendar }) {
-  const lines = [
+  const before = [
     calendar.idle.length > 0 && `In Interview Process with nothing scheduled: ${calendar.idle.join(', ')}.`,
-    calendar.never.length > 0 && `In Interview Process with no schedules at all, past or future: ${calendar.never.join(', ')}.`,
-    calendar.waiting.length > 0 && `Waiting for a schedule: ${calendar.waiting.join('; ')}.`,
+    calendar.advanced.length > 0 && `In Interview Process advanced scheduled: ${calendar.advanced.join(', ')}.`,
   ].filter((line) => line !== false)
-  if (lines.length === 0) return null
+  const cancelled = calendar.advancedCancelled.length > 0
+    ? `Advanced, then process cancelled: ${calendar.advancedCancelled.join(', ')}.`
+    : null
+  const waiting = calendar.waiting.length > 0 ? `Waiting for a schedule: ${calendar.waiting.join('; ')}.` : null
+  if (before.length === 0 && !cancelled && !waiting) return null
+  const line = (text: string) => (
+    <Typography key={text} variant="body2" color="text.secondary" sx={{ fontSize: 13 }}>
+      {text}
+    </Typography>
+  )
   return (
     <Box sx={{ mt: 3.5 }}>
-      {lines.map((line) => (
-        <Typography key={line} variant="body2" color="text.secondary" sx={{ fontSize: 13 }}>
-          {line}
-        </Typography>
-      ))}
+      {before.map(line)}
+      {cancelled && (
+        // No label, frame or padding: collapsed it is just the disclosure marker.
+        <Box
+          component="details"
+          sx={{ m: 0, p: 0, border: 0, '& > summary': { cursor: 'pointer', color: 'text.secondary', fontSize: 13, width: 'fit-content' } }}
+        >
+          <summary aria-label="Advanced, then process cancelled" />
+          {line(cancelled)}
+        </Box>
+      )}
+      {waiting && line(waiting)}
     </Box>
   )
 }

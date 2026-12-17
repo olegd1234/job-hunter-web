@@ -26,7 +26,7 @@ function calendarBackend(overrides: Partial<Omit<typeof EMPTY_CALENDAR, 'events'
   backend.routes['GET /api/settings'] = { status: 200, data: { ...SETTINGS, theme } }
   backend.routes['GET /api/calendar'] = {
     status: 200,
-    data: { ...EMPTY_CALENDAR, events: [WIZ, ACME, NEXT], idle: ['Connecteam'], never: ['Zenity Engineering'], waiting: ['Acme – Phone screen (notes)'], ...overrides },
+    data: { ...EMPTY_CALENDAR, events: [WIZ, ACME, NEXT], idle: ['Connecteam (2)', 'Zenity Engineering (0)'], advanced: ['Catonetworks (2+1)', 'Wiz (3+2)'], advancedCancelled: ['Melio (3)'], waiting: ['Acme – Phone screen (notes)'], ...overrides },
   }
   backend.routes['GET /api/applications/12'] = {
     status: 200,
@@ -100,8 +100,20 @@ describe('Interview calendar on the Board', () => {
     expect(within(thisWeek()).getByText('Sun 6 Dec – Sat 12 Dec 2026 · 3 interviews')).toBeInTheDocument()
     expect(scrolledTo).toEqual([thisWeek()])
 
-    const idle = within(dialog).getByText('In Interview Process with nothing scheduled: Connecteam.')
-    expect(within(dialog).getByText('In Interview Process with no schedules at all, past or future: Zenity Engineering.')).toBeInTheDocument()
+    const idle = within(dialog).getByText('In Interview Process with nothing scheduled: Connecteam (2), Zenity Engineering (0).')
+    expect(within(dialog).queryByText(/no schedules at all/)).not.toBeInTheDocument()
+    // Right below the nothing-scheduled line.
+    const advanced = within(dialog).getByText('In Interview Process advanced scheduled: Catonetworks (2+1), Wiz (3+2).')
+    expect(idle.nextElementSibling).toBe(advanced)
+    // Below it, collapsed with no label: only the marker until it is opened.
+    const cancelled = within(dialog).getByText('Advanced, then process cancelled: Melio (3).')
+    const section = cancelled.closest('details')!
+    expect(section).not.toHaveAttribute('open')
+    expect(advanced.nextElementSibling).toBe(section)
+    expect(section.querySelector('summary')).toHaveTextContent('')
+    expect(cancelled).not.toBeVisible()
+    await userEvent.click(section.querySelector('summary')!)
+    expect(cancelled).toBeVisible()
     expect(within(dialog).getByText('Waiting for a schedule: Acme – Phone screen (notes).')).toBeInTheDocument()
     // Between This week and Last week.
     expect(thisWeek().compareDocumentPosition(idle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -124,7 +136,7 @@ describe('Interview calendar on the Board', () => {
 
     const regions = within(dialog).getAllByRole('region')
     expect(regions.map((r) => within(r).getByRole('heading', { level: 3 }).textContent)).toEqual(['This week', '3 weeks ago'])
-    const idle = within(dialog).getByText('In Interview Process with nothing scheduled: Connecteam.')
+    const idle = within(dialog).getByText('In Interview Process with nothing scheduled: Connecteam (2), Zenity Engineering (0).')
     expect(idle.compareDocumentPosition(regions[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(scrolledTo).toEqual([thisWeek()])
   })

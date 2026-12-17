@@ -33,7 +33,10 @@ export interface Calendar {
   weeks: CalendarWeek[]
   events: CalendarEvent[]
   idle: string[]
-  never: string[]
+  // Interview Process companies with a meeting ahead and 2+ past ones, as "Company (past+future)".
+  advanced: string[]
+  // Archived (process cancelled) companies after 3+ meetings that took place, as "Company (N)".
+  advancedCancelled: string[]
   waiting: string[]
 }
 
