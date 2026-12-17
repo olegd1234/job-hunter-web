@@ -109,7 +109,7 @@ describe('Interview calendar on the Board', () => {
     const cancelled = within(dialog).getByText('Advanced, then process cancelled: Melio (3).')
     const section = cancelled.closest('details')!
     expect(section).not.toHaveAttribute('open')
-    expect(advanced.nextElementSibling).toBe(section)
+    expect(advanced.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(section.querySelector('summary')).toHaveTextContent('')
     expect(cancelled).not.toBeVisible()
     await userEvent.click(section.querySelector('summary')!)

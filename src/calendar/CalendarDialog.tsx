@@ -136,6 +136,13 @@ function CalendarContent() {
 
 // Right under This week: Interview Process companies with nothing ahead, those far along with a meeting ahead,
 // those far along whose process was cancelled (collapsed, only a marker), and stages waiting for a date.
+//
+// The note owns the gap above the next week's title: the opened cancelled line and the waiting line share one
+// grid cell with a hidden spacer (marker row + waiting line + the gap), so opening the line fills that gap
+// instead of moving the next title, as long as it fits. Pure CSS, so nothing jumps on toggle.
+const STATUS_ROW = '20px'
+// Two rows of 13px text (37px) fit; the visible gap stays the usual 36px since the margin cancels it.
+const STATUS_GAP = '38px'
 function StatusNote({ calendar }: { calendar: Calendar }) {
   const before = [
     calendar.idle.length > 0 && `In Interview Process with nothing scheduled: ${calendar.idle.join(', ')}.`,
@@ -152,19 +159,40 @@ function StatusNote({ calendar }: { calendar: Calendar }) {
     </Typography>
   )
   return (
-    <Box sx={{ mt: 3.5 }}>
+    // mb cancels the next week's top margin (and a little more): the gap is inside the note (the spacer below).
+    <Box sx={{ mt: 3.5, mb: `-${STATUS_GAP}` }}>
       {before.map(line)}
-      {cancelled && (
-        // No label, frame or padding: collapsed it is just the disclosure marker.
-        <Box
-          component="details"
-          sx={{ m: 0, p: 0, border: 0, '& > summary': { cursor: 'pointer', color: 'text.secondary', fontSize: 13, width: 'fit-content' } }}
-        >
-          <summary aria-label="Advanced, then process cancelled" />
-          {line(cancelled)}
+      <Box sx={{ display: 'grid', '& > *': { gridArea: '1 / 1' } }}>
+        <Box aria-hidden sx={{ visibility: 'hidden', pb: STATUS_GAP }}>
+          {cancelled && <Box sx={{ height: STATUS_ROW }} />}
+          {/* The waiting line's text through CSS, so it takes the same height without being in the page text. */}
+          {waiting && (
+            <Typography
+              variant="body2"
+              data-text={waiting}
+              sx={{ fontSize: 13, '&::after': { content: 'attr(data-text)' } }}
+            />
+          )}
         </Box>
-      )}
-      {waiting && line(waiting)}
+        <Box sx={{ alignSelf: 'start' }}>
+          {cancelled && (
+            // No label, frame or padding: collapsed it is just the disclosure marker.
+            <Box
+              component="details"
+              sx={{
+                m: 0,
+                p: 0,
+                border: 0,
+                '& > summary': { cursor: 'pointer', color: 'text.secondary', fontSize: 13, lineHeight: STATUS_ROW, height: STATUS_ROW, width: 'fit-content' },
+              }}
+            >
+              <summary aria-label="Advanced, then process cancelled" />
+              {line(cancelled)}
+            </Box>
+          )}
+          {waiting && line(waiting)}
+        </Box>
+      </Box>
     </Box>
   )
 }
